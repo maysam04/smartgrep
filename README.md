@@ -58,7 +58,36 @@ smartgrep/
 └── requirements.txt
 ⚙️ Çalışma Mantığı
 
-SmartGrep v2 üç farklı arama stratejisini birleştirir:
+SmartGrep v2 üç farklı arama stratejisini birleştirir
+
+---
+
+## 🧪 Test Senaryoları ve Örnek Aramalar
+
+Uygulamanın tüm yeteneklerini (Fuzzy, Semantic, Regex ve Dosya Yükleme) test etmek için aşağıdaki örnek senaryoları panel üzerinde deneyebilirsiniz:
+
+### 1. Bulanık Arama (Fuzzy Mode) Testi
+Kullanıcı hatalı yazsa bile akıllı skorlama algoritmasının nasıl çalıştığını görün.
+* **Arama Tipi:** `Anlamsal & Bulanık`
+* **Aranacak Kelime:** `loginn` veya `autentication`
+* **Beklenen Sonuç:** Sistem bu hataları tolere eder, orijinal `login` veya `auth` satırlarını mavi **FUZZY** rozetiyle ve `%80+` skorla listeler.
+
+### 2. Anlamsal Arama (Semantic Mode) Testi
+Kelimeler arasındaki bağlamsal ilişkiyi test edin.
+* **Arama Tipi:** `Anlamsal & Bulanık`
+* **Aranacak Kelime:** `signin`
+* **Beklenen Sonuç:** Kod tabanında doğrudan `signin` kelimesi geçmese bile, `semantic_search.py` içindeki haritalama sayesinde içinde `login` geçen tüm satırlar **SEMANTIC** etiketiyle listelenir.
+
+### 3. Düzenli İfade (Regex Mode) Testi
+Gelişmiş kalıp eşleştirme motorunu test edin.
+* **Arama Tipi:** `Düzenli İfade (Regex)`
+* **Aranacak Kelime:** `def .*\(.*\):`
+* **Beklenen Sonuç:** Projedeki tüm `if` veya `for` gürültüleri temizlenir; ekrana yeşil **REGEX** rozetiyle sadece ve sadece gerçek Python fonksiyon tanımlamaları dökülür.
+
+### 4. Harici Dosya Analizi Testi
+* **Sekme:** `📤 Tek Dosya Yükle & Ara`
+* **Aksiyon:** Bilgisayarınızdan herhangi bir harici `.txt`, `.log` veya `.py` dosyasını sürükleyip bırakın ve yukarıdaki kelimelerle arama yapın.
+* **Beklenen Sonuç:** Yüklenen dosya diske kaydedilmeden doğrudan RAM üzerinde saliseler içinde taranır.
 
 Semantic Layer: Kelimeler arası anlam ilişkisini yakalar
 Fuzzy Layer: Yazım hatalarını normalize eder
